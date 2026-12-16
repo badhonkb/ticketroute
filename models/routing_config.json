@@ -1,0 +1,29 @@
+{
+  "model_name": "Linear SVM",
+  "model_version": "helpdesk-20261212T092842Z",
+  "confidence_threshold": 0.425,
+  "supported_categories": [
+    "Active Directory",
+    "Computer-Services",
+    "Fileservice",
+    "O365",
+    "Software",
+    "Support general"
+  ],
+  "manual_assignment_categories": [
+    "EOL"
+  ],
+  "category_to_queue": {
+    "Active Directory": "Active Directory",
+    "Computer-Services": "Computer Services",
+    "EOL": "EOL",
+    "Fileservice": "File Services",
+    "O365": "O365",
+    "Software": "Software",
+    "Support general": "General Support"
+  },
+  "validation_target_auto_accuracy": 0.85,
+  "training_rows": 1453,
+  "dataset": "tasksource/it-support-tickets",
+  "python_version": "3.13.18"
+}

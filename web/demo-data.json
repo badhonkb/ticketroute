@@ -1,0 +1,20 @@
+{
+  "password": "ticket-demo",
+  "accounts": [
+    {"email": "employee@ticketdesk.example", "name": "Maya Sen", "role": "employee"},
+    {"email": "agent@ticketdesk.example", "name": "Support Agent", "role": "agent"},
+    {"email": "noor@ticketdesk.example", "name": "Noor Alam", "role": "employee"},
+    {"email": "sara@ticketdesk.example", "name": "Sara Rahman", "role": "employee"}
+  ],
+  "tickets": [
+    {"id": 1044, "owner": 2, "subject": "Meeting room mailbox permission", "description": "Please add booking access to the room mailbox.", "queue": "O365", "status": "assigned", "hours": 19},
+    {"id": 1045, "owner": 0, "subject": "Help confirming my team setup checklist", "description": "I have questions about the onboarding instructions for a new team.", "queue": "", "status": "review", "hours": 12},
+    {"id": 1046, "owner": 3, "subject": "Recover deleted project folder", "description": "A project folder was deleted from the team file server.", "queue": "File Services", "status": "resolved", "hours": 7, "note": "The latest backup was restored to the original file share."},
+    {"id": 1047, "owner": 0, "subject": "Install approved diagramming software", "description": "I need the approved diagramming application for the Finance team workshop.", "queue": "Software", "status": "resolved", "hours": 5, "note": "The application was installed and tested. You can open it from the Start menu."},
+    {"id": 1048, "owner": 2, "subject": "Workstation retirement request", "description": "This workstation has reached end of life. Please coordinate its retirement.", "queue": "", "status": "review", "hours": 2.3},
+    {"id": 1049, "owner": 3, "subject": "Printer disappears from device list", "description": "The printer on the second floor stopped appearing on my laptop.", "queue": "Computer Services", "status": "progress", "hours": 1.7, "note": "Checking the print server for the second-floor queue."},
+    {"id": 1050, "owner": 0, "subject": "Windows account for new starter", "description": "Please create a Windows account for our new team member before Monday.", "queue": "Active Directory", "status": "progress", "hours": 1.1, "note": "Checking the access request and preparing the account."},
+    {"id": 1051, "owner": 2, "subject": "Outlook mailbox is not syncing", "description": "The web inbox works. The desktop mailbox has stopped syncing new messages.", "queue": "O365", "status": "assigned", "hours": 0.45},
+    {"id": 1052, "owner": 0, "subject": "Shared folder access after team transfer", "description": "I moved to the Finance team last week. I need access to its budget folder, and my old team permissions still appear.", "queue": "", "status": "review", "hours": 0.18}
+  ]
+}

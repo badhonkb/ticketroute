@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!helpdesk_predict.py
+!models/
+!models/routing_config.json
+!models/ticket_router.joblib
+!web/
+!web/demo-data.json
+!web/index.html
+!web/runtime.js
+!web/styles.css
+!web/ui.js

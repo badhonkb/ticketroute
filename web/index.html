@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>TicketRoute | IT Helpdesk</title>
+<link rel="stylesheet" href="/assets/styles.css">
+
+</head>
+<body>
+
+<div class="login-screen" id="login-screen">
+  <section class="login-brand-panel" aria-labelledby="helpdesk-heading">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><span class="icon icon-ticket"></span></span>TicketRoute</div>
+    <div class="login-intro">
+      <h2 id="helpdesk-heading">IT support workspace</h2>
+      <p>Follow an IT request from submission to resolution.</p>
+      <ul class="login-workflow" aria-label="Ticket workflow">
+        <li><span class="login-step-icon" aria-hidden="true"><span class="icon icon-ticket"></span></span><span class="login-step">Submit a request</span><span class="login-step-role">Employee</span></li>
+        <li><span class="login-step-icon" aria-hidden="true"><span class="icon icon-inbox"></span></span><span class="login-step">Review and assign</span><span class="login-step-role">IT Agent</span></li>
+        <li><span class="login-step-icon" aria-hidden="true"><span class="icon icon-check"></span></span><span class="login-step">Read the resolution</span><span class="login-step-role">Employee</span></li>
+      </ul>
+    </div>
+  </section>
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="login-title">
+      <header class="login-head">
+        <h1 id="login-title">Sign in</h1>
+        <p>Use your work email or try a demo account.</p>
+      </header>
+      <form class="login-form" id="login-form">
+        <div class="field-group"><label for="login-email">Work email</label><input class="field" id="login-email" type="email" autocomplete="username" placeholder="name@company.example" required></div>
+        <div class="field-group"><label for="login-password">Password</label><input class="field" id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="button primary" id="sign-in">Sign in</button>
+        <button type="button" class="button secondary" id="open-signup" hidden>Create account</button>
+      </form>
+      <section class="demo-accounts" aria-labelledby="demo-accounts-title">
+        <h2 id="demo-accounts-title">Demo accounts</h2>
+        <div class="demo-options">
+          <button type="button" class="demo-account" data-account="employee" aria-pressed="false">
+            <span class="demo-account-icon" aria-hidden="true"><span class="icon icon-person"></span></span>
+            <span><span class="demo-account-name">Employee</span><span class="demo-account-caption">Submit and track your tickets</span></span>
+            <span class="demo-account-use" aria-hidden="true">Use demo</span>
+          </button>
+          <button type="button" class="demo-account" data-account="agent" aria-pressed="false">
+            <span class="demo-account-icon" aria-hidden="true"><span class="icon icon-inbox"></span></span>
+            <span><span class="demo-account-name">IT Support Agent</span><span class="demo-account-caption">Triage, assign and resolve tickets</span></span>
+            <span class="demo-account-use" aria-hidden="true">Use demo</span>
+          </button>
+        </div>
+        <p class="demo-help" id="demo-help">Choose a demo account and use sample ticket details.</p>
+      </section>
+    </section>
+  </main>
+</div>
+<div class="shell" id="workspace" hidden>
+  <aside class="rail">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><span class="icon icon-ticket"></span></span>TicketRoute</div>
+    <nav class="nav" aria-label="Helpdesk navigation">
+      <button class="nav-option" type="button" data-view="tickets" data-role="agent"><span class="icon icon-list" aria-hidden="true"></span>Tickets</button>
+      <button class="nav-option" type="button" data-view="review" data-role="agent"><span class="icon icon-inbox" aria-hidden="true"></span>Review queue <span class="nav-count" id="review-badge"></span></button>
+      <button class="nav-option" type="button" data-view="analytics" data-role="agent"><span class="icon icon-chart" aria-hidden="true"></span>Analytics</button>
+      <button class="nav-option" type="button" data-view="requests" data-role="employee"><span class="icon icon-person" aria-hidden="true"></span>My requests</button>
+    </nav>
+    <div class="rail-note"><span aria-hidden="true"></span><span id="environment-label">Demo workspace</span></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar">
+      <span class="workspace-label" id="workspace-label">Agent workspace</span>
+      <div class="account-bar">
+        <div class="actor"><span class="avatar" id="actor-initials" aria-hidden="true"></span><span><span id="actor-name"></span><span class="actor-caption" id="actor-role"></span></span></div>
+        <button class="button secondary sign-out" type="button" id="sign-out">Sign out</button>
+      </div>
+    </header>
+    <main>
+      <p class="form-error" id="workspace-error" role="alert" hidden></p>
+      <div class="page-head">
+        <h1 id="page-title" tabindex="-1">Agent dashboard</h1>
+        <div class="page-actions">
+          <button class="button secondary" type="button" id="refresh-tickets">Refresh</button>
+          <button class="button primary" type="button" id="new-ticket"><span class="plus" aria-hidden="true">+</span> New ticket</button>
+        </div>
+      </div>
+      <div id="ticket-view">
+        <section id="ticket-metrics" class="metrics" aria-label="Ticket counts"></section>
+        <div class="split">
+          <section class="panel" aria-labelledby="ticket-list-title">
+            <h2 class="list-title" id="ticket-list-title">Ticket list</h2>
+            <div class="filters">
+              <label class="search"><span class="sr-only">Search tickets</span><span class="icon icon-search" aria-hidden="true"></span><input class="field" id="search" type="search" placeholder="Search tickets"></label>
+              <label class="select-wrap" id="queue-filter-field"><span class="sr-only">Filter by queue</span><select id="queue-filter" class="field"><option value="">All queues</option></select></label>
+              <label class="select-wrap" id="status-filter-field"><span class="sr-only">Filter by status</span><select id="status-filter" class="field">
+                <option value="">All statuses</option>
+                <option value="review">Needs review</option>
+                <option value="assigned">Assigned</option>
+                <option value="progress">In progress</option>
+                <option value="resolved">Resolved</option>
+              </select></label>
+            </div>
+            <div class="table-area" id="table-area">
+              <table>
+                <colgroup><col class="ticket-col"><col class="queue-col"><col class="status-col"></colgroup>
+                <thead><tr><th scope="col">Ticket</th><th scope="col">Queue</th><th scope="col">Status</th></tr></thead>
+                <tbody id="ticket-rows"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="empty-list" hidden><p id="empty-list-message"></p><button type="button" class="button secondary" id="clear-filters">Clear filters</button></div>
+            <footer class="list-foot" id="list-count" aria-live="polite"></footer>
+          </section>
+          <section class="panel" id="detail-panel" aria-labelledby="detail-title">
+            <header class="detail-head"><h2 id="detail-title">Ticket details</h2><span class="meta" id="ticket-ref"></span></header>
+            <div class="detail-content" id="detail-content"></div>
+          </section>
+        </div>
+      </div>
+      <div id="analytics-view" hidden></div>
+    </main>
+  </div>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<dialog id="signup-dialog" aria-labelledby="signup-title">
+  <div class="dialog-head"><h2 id="signup-title">Create an employee account</h2></div>
+  <form class="login-form signup-form" id="signup-form">
+    <div class="field-group"><label for="signup-name">Full name</label><input class="field" id="signup-name" autocomplete="name" maxlength="100" required autofocus></div>
+    <div class="field-group"><label for="signup-email">Work email</label><input class="field" id="signup-email" type="email" autocomplete="username" maxlength="254" required></div>
+    <div class="field-group"><label for="signup-password">Password</label><input class="field" id="signup-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="signup-password-help" required><p class="demo-help" id="signup-password-help">Use at least 8 characters.</p></div>
+    <p class="form-error" id="signup-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-signup">Cancel</button><button type="submit" class="button primary">Create account</button></div>
+  </form>
+</dialog>
+
+<dialog id="new-dialog" aria-labelledby="new-title">
+  <div class="dialog-head"><h2 id="new-title">New ticket</h2><button type="button" class="close" id="close-dialog" aria-label="Close new ticket form">×</button></div>
+  <form id="new-form" class="new-form">
+    <div class="field-group"><label for="subject">Subject</label><input id="subject" class="field" maxlength="100" required autofocus placeholder="Briefly describe the issue"></div>
+    <div class="field-group"><label for="description">Description</label><textarea id="description" class="field" maxlength="2000" required placeholder="What happened, and what help do you need?"></textarea></div>
+    <p role="alert" class="form-error" id="new-error" hidden></p>
+    <div class="dialog-actions"><button class="button secondary" id="cancel-dialog" type="button">Cancel</button><button class="button primary" type="submit">Submit ticket</button></div>
+  </form>
+</dialog>
+
+<script defer src="/assets/runtime.js"></script>
+<script defer src="/assets/ui.js"></script>
+
+</body>
+</html>
