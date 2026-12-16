@@ -31,13 +31,13 @@ If port 8000 is in use, start on another port and open the corresponding URL.
 3. In the Render Dashboard, select **New → Web Service → Existing Image**. Enter `docker.io/YOUR_USERNAME/ticketroute:v1` and select **Connect**.
 4. Choose the **Free** instance type and set **Health Check Path** to `/health` under **Advanced**. Select **Deploy**, then open the service URL when the status is **Live**.
 
-The image starts FastAPI on the port supplied by Render and enables separate demo workspaces for each browser. The bundled sample tickets return when the SQLite database is recreated. New tickets on a free instance can reset when the service restarts, redeploys, or spins down.
+The image starts FastAPI on the port supplied by Render and keeps each browser's data separate. The bundled sample tickets return when the SQLite database is recreated. New tickets on a free instance can reset when the service restarts, redeploys, or spins down.
 
 ## Create an employee account
 
 On the sign-in page, select **Create account** and enter your name, work email and a password of at least eight characters. TicketRoute stores the account in SQLite with a salted password hash and immediately opens the Employee workspace. Use the same credentials to sign in again. An employee sees their own tickets, and public registration always creates employee accounts.
 
-On Render in hosted demo mode, new accounts and tickets belong to the current browser's demo workspace. Access to that workspace expires 12 hours after the last sign-in, and Render may reset its SQLite files when the service restarts.
+On Render in hosted demo mode, new accounts and tickets belong to the current browser. Access to that data expires 12 hours after the last sign-in, and Render may reset its SQLite files when the service restarts.
 
 ## Demo accounts
 

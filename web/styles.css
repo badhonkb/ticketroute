@@ -39,8 +39,6 @@ button { cursor: pointer; }
 .nav-option[aria-current="page"] { color: #fff; background: #473760; border-color: #63507f; }
 .nav-count { margin-left: auto; min-width: 21px; padding: 3px 5px; border-radius: 6px; background: #f6ddb1; color: #654212; font-size: .74rem; text-align: center; font-weight: 750; }
 .nav-divider { height: 1px; margin: 9px 6px; background: #ffffff24; }
-.rail-note { display: flex; gap: 8px; align-items: center; margin-top: auto; border-top: 1px solid #ffffff22; padding: 12px 8px 4px; font-size: .79rem; color: #ded5ed; }
-.rail-note span { width: 7px; height: 7px; border-radius: 50%; background: #8cddc5; }
 .icon { display: inline-block; position: relative; width: 16px; height: 16px; flex: 0 0 auto; }
 .icon-ticket { height: 13px; border: 1.5px solid currentColor; border-radius: 3px; }
 .icon-ticket::after { content: ""; position: absolute; left: 3px; top: 3px; width: 7px; height: 1.4px; background: currentColor; box-shadow: 0 3px currentColor; }
@@ -192,7 +190,6 @@ dialog::backdrop { background: #29203b83; }
   .shell { display: block; }
   .rail { padding: 12px 13px; }
   .brand { padding-left: 0; }
-  .rail-note { position: absolute; right: 13px; top: 22px; padding: 0; margin: 0; border: 0; font-size: .73rem; }
   .nav { margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-divider { display: none; }
   .nav-option { min-height: 37px; padding: 7px 8px; }
@@ -279,7 +276,6 @@ dialog::backdrop { background: #29203b83; }
 }
 
 .page-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.rail-note > #environment-label { width: auto; height: auto; background: transparent; box-shadow: none; }
 .routing-reason { margin: .45rem 0 0; color: var(--muted); font-size: .85rem; }
 .description, .activity p, .note p { overflow-wrap: anywhere; white-space: pre-wrap; }
 .button:disabled { opacity: .65; cursor: wait; }

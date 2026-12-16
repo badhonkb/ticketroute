@@ -613,7 +613,6 @@ $("sign-out").addEventListener("click", async () => {
 
 async function restore() {
   if (service.mode === "preview") {
-    $("environment-label").textContent = "Private browser demo";
     $("demo-help").textContent = "Demo tickets and updates stay in this browser. Use sample text.";
   }
   setBusy(loginForm, true);
